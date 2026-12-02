@@ -531,7 +531,7 @@
                         if(d.match(/\|/)) {
                             showVal = d.substring(11);
                         }
-                        select.append( $('<option value="'+d+'">'+showVal+'</option>') );
+                        select.append( $( '<option>' ).val( d ).text( showVal ) ); // .text() never parses HTML (XSS fix 5.5.10)
                     }
                 } );
         } );

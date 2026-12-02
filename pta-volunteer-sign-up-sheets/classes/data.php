@@ -1658,6 +1658,12 @@ class PTA_SUS_Data
         // New method to allow all good text... check against wordpress santized version
 	    if(!empty($text)) {
 		    $text = preg_replace('/\s+/', ' ', trim($text)); // strip out extra spaces before compare
+		    // Reject HTML character references (e.g. &lt; &#60; &#x3c; or the legacy no-semicolon &lt).
+		    // sanitize_text_field() leaves these untouched, but browsers and JS libraries can decode them
+		    // back into markup (stored XSS). A bare ampersand ("Smith & Jones") is still allowed. @since 5.5.10
+		    if ( preg_match( '/&(?:#x?[0-9a-f]+|[a-z][a-z0-9]*;|lt|gt)/i', $text ) ) {
+			    return false;
+		    }
 		    $sanitized = sanitize_text_field( $text );
 		    if ( $text === $sanitized ) {
 			    return true;

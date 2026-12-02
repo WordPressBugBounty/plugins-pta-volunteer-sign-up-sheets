@@ -7,7 +7,7 @@ Requires PHP: 7.4
 Tested up to: 6.8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
-Stable tag: 5.5.9
+Stable tag: 5.5.10
 
 Easily create and manage sign-up sheets for activities and events, while protecting the privacy of the volunteers' personal information.
 
@@ -167,6 +167,11 @@ This alone will not make your site GDPR compliant. You will need to study up on 
 If your site is going to be affected by GDPR, then you should contact a lawyer to make sure you do everything needed to be in compliance.
 
 == Changelog ==
+**Version 5.5.10**
+*   FINAL RELEASE AT wordpress.org: security fixes only. Please switch to the free, maintained version at https://stephensherrardplugins.com/plugins/pta-volunteer-sign-up-sheets/ to keep receiving security fixes and updates (your sheets, sign-ups and settings are kept). An admin notice and a one-time email to the site admin explain how.
+*   Security: Fixed a stored cross-site scripting (XSS) vulnerability. A volunteer could enter a name containing HTML character references (such as "&lt;" and "&gt;") that passed sign-up validation. On the admin View Sign-ups page, the column filter dropdowns decoded that text and inserted it as HTML, so script could run in an administrator's browser. The filter dropdown options are now built as plain text, and text fields now reject HTML character references. A plain ampersand (e.g. "Smith & Jones") is still allowed. Thanks to Patchstack and the researcher who responsibly reported this issue.
+*   Security: Guest validation cookie is now signed. The "pta_sus_validated_user" cookie used to remember a validated guest volunteer (when Enable Validation is on) was not signed, so someone who knew a guest volunteer's first name, last name and email could forge it to view and clear that volunteer's signups. The cookie is now HMAC-signed with the site's secret salt and includes a signed expiration time. Guest volunteers who are currently validated will need to validate again once after updating.
+
 **Version 5.5.9**
 *   LAST RELEASE AT wordpress.org. The wordpress.org version is NO LONGER SUPPORTED due to a corrupted SVN and being locked out for over 6 months while not being able to release updates there
 *   Visit https://stephensherrardplugins.com/plugins/pta-volunteer-sign-up-sheets/ for more info and to download the latest stable release!
@@ -346,3 +351,6 @@ If your site is going to be affected by GDPR, then you should contact a lawyer t
 *   CHANGED THE TRANSLATION TEXT DOMAIN to match the directory name to enable editing of translations at the wordpress.org website. If you were using your own translation file, you need to change the filename to match the new text domain, replacing pta_volunteer_sus with pta-volunteer-sign-up-sheets . All the old translation files submitted by others have been changed to the new file names, so they should be a good starting point
 *   Tested with WordPress 5.9.3
 
+== Upgrade Notice ==
+= 5.5.10 =
+Security release: fixes a stored XSS and a guest validation cookie forgery issue. Final wordpress.org release; please switch to the free maintained version from stephensherrardplugins.com.

@@ -3,7 +3,7 @@
 Plugin Name: Volunteer Sign Up Sheets
 Plugin URI: http://wordpress.org/plugins/pta-volunteer-sign-up-sheets
 Description: Volunteer Sign Up Sheets and Management from Stephen Sherrard Plugins
-Version: 5.5.9
+Version: 5.5.10
 Author: Stephen Sherrard
 Author URI: https://stephensherrardplugins.com
 License: GPLv2 or later
@@ -20,7 +20,7 @@ if (!defined('PTA_VOLUNTEER_SUS_VERSION_KEY'))
     define('PTA_VOLUNTEER_SUS_VERSION_KEY', 'pta_volunteer_sus_version');
 
 if (!defined('PTA_VOLUNTEER_SUS_VERSION_NUM'))
-    define('PTA_VOLUNTEER_SUS_VERSION_NUM', '5.5.9');
+    define('PTA_VOLUNTEER_SUS_VERSION_NUM', '5.5.10');
 
 if (!defined('PTA_VOLUNTEER_SUS_DIR'))
 	define('PTA_VOLUNTEER_SUS_DIR', plugin_dir_path( __FILE__ ) );
@@ -991,34 +991,9 @@ function pta_sus_user_data_eraser( $email_address, $page = 1 ) {
 		'done'           => true,
 	);
 }
-// Admin dismissable notice with permanent hide option
-add_action('admin_notices', function() {
-    if (!current_user_can('manage_options')) return;
-    if (get_option('pta_sus_hide_admin_notice')) return;
-    $dismiss_url = wp_nonce_url(
-        add_query_arg('pta_sus_dismiss_notice', '1'),
-        'pta_sus_dismiss_notice',
-        'pta_sus_notice_nonce'
-    );
-    echo '<div class="notice notice-warning is-dismissible"><p>';
-    echo '<strong>'.__('IMPORTANT! The wordpress.org version of the Volunteer Sign Up Sheets is no longer supported!', 'pta-volunteer-sign-up-sheets') . '</strong><br/>';
-	echo __('Visit <a href="https://stephensherrardplugins.com/plugins/pta-volunteer-sign-up-sheets/" target="_blank">https://stephensherrardplugins.com/plugins/pta-volunteer-sign-up-sheets</a> for more info and to download the latest free version.', 'pta-volunteer-sign-up-sheets') . ' ';
-    echo '<a href="' . esc_url($dismiss_url) . '">' . __('Dismiss and never show again', 'pta-volunteer-sign-up-sheets') . '</a>';
-    echo '</p></div>';
-});
-
-add_action('admin_init', function() {
-    if (
-        isset($_GET['pta_sus_dismiss_notice']) &&
-        $_GET['pta_sus_dismiss_notice'] === '1' &&
-        isset($_GET['pta_sus_notice_nonce']) &&
-        wp_verify_nonce($_GET['pta_sus_notice_nonce'], 'pta_sus_dismiss_notice') &&
-        current_user_can('manage_options')
-    ) {
-        update_option('pta_sus_hide_admin_notice', 1);
-        wp_safe_redirect(remove_query_arg(['pta_sus_dismiss_notice', 'pta_sus_notice_nonce']));
-        exit;
-    }
-});
+// Migration notice (replaces the old permanently-dismissible notice) and one-time admin email. @since 5.5.10
+if ( is_admin() ) {
+	require_once PTA_VOLUNTEER_SUS_DIR . 'classes/class-pta_sus_migration_notice.php';
+}
 
 /* EOF */
