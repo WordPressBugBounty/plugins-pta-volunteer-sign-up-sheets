@@ -7,7 +7,7 @@ Requires PHP: 7.4
 Tested up to: 6.8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
-Stable tag: 5.5.10
+Stable tag: 5.5.11
 
 Easily create and manage sign-up sheets for activities and events, while protecting the privacy of the volunteers' personal information.
 
@@ -167,6 +167,10 @@ This alone will not make your site GDPR compliant. You will need to study up on 
 If your site is going to be affected by GDPR, then you should contact a lawyer to make sure you do everything needed to be in compliance.
 
 == Changelog ==
+**Version 5.5.11**
+*   Security: Fixed a broken access control issue in the public signup form. The form's hidden user ID could be changed by the person submitting it, so a visitor who was not logged in could attach a signup to another user's account and fill in that user's empty first name, last name and phone fields. A submitted user ID is now only accepted from users who can sign up other people, and signup form data is only saved to a user's profile for the logged-in user's own account or an account the current user is allowed to edit. Thanks to Wordfence and the researcher who responsibly reported this issue.
+*   This wordpress.org version is no longer maintained. Please switch to the free, maintained version at https://stephensherrardplugins.com/plugins/pta-volunteer-sign-up-sheets/
+
 **Version 5.5.10**
 *   FINAL RELEASE AT wordpress.org: security fixes only. Please switch to the free, maintained version at https://stephensherrardplugins.com/plugins/pta-volunteer-sign-up-sheets/ to keep receiving security fixes and updates (your sheets, sign-ups and settings are kept). An admin notice and a one-time email to the site admin explain how.
 *   Security: Fixed a stored cross-site scripting (XSS) vulnerability. A volunteer could enter a name containing HTML character references (such as "&lt;" and "&gt;") that passed sign-up validation. On the admin View Sign-ups page, the column filter dropdowns decoded that text and inserted it as HTML, so script could run in an administrator's browser. The filter dropdown options are now built as plain text, and text fields now reject HTML character references. A plain ampersand (e.g. "Smith & Jones") is still allowed. Thanks to Patchstack and the researcher who responsibly reported this issue.
@@ -352,5 +356,8 @@ If your site is going to be affected by GDPR, then you should contact a lawyer t
 *   Tested with WordPress 5.9.3
 
 == Upgrade Notice ==
+= 5.5.11 =
+Security release: fixes a broken access control issue in the public signup form. Final wordpress.org release; please switch to the free maintained version from stephensherrardplugins.com.
+
 = 5.5.10 =
 Security release: fixes a stored XSS and a guest validation cookie forgery issue. Final wordpress.org release; please switch to the free maintained version from stephensherrardplugins.com.

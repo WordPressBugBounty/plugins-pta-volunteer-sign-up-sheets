@@ -58,7 +58,11 @@ class PTA_SUS_Migration_Notice {
 		echo '<div class="notice notice-error"><p><strong>';
 		esc_html_e( 'Volunteer Sign Up Sheets: this wordpress.org version is no longer maintained and will not receive further updates here.', 'pta-volunteer-sign-up-sheets' );
 		echo '</strong></p><p>';
-		esc_html_e( 'Version 5.5.10 fixes the security issues known today, but future security fixes, bug fixes and new features are only released in the free version from the plugin author\'s website. Please switch to it:', 'pta-volunteer-sign-up-sheets' );
+		echo esc_html( sprintf(
+			/* translators: %s: plugin version number */
+			__( 'Version %s fixes the security issues known today, but future security fixes, bug fixes and new features are only released in the free version from the plugin author\'s website. Please switch to it:', 'pta-volunteer-sign-up-sheets' ),
+			PTA_VOLUNTEER_SUS_VERSION_NUM
+		) );
 		echo '</p><ol>';
 		echo '<li>' . sprintf(
 			/* translators: %s: link to the download page */
@@ -117,7 +121,8 @@ class PTA_SUS_Migration_Notice {
 			/* translators: %s: site URL */
 			sprintf( __( 'Your website %s uses the Volunteer Sign Up Sheets plugin from wordpress.org.', 'pta-volunteer-sign-up-sheets' ), $site_url ),
 			'',
-			__( 'It was just updated to version 5.5.10, which fixes the security issues known today. This is the final release on wordpress.org: the wordpress.org copy is no longer maintained, so future security fixes, bug fixes and new features are only available in the free version from the plugin author\'s website.', 'pta-volunteer-sign-up-sheets' ),
+			/* translators: %s: plugin version number */
+			sprintf( __( 'It was just updated to version %s, which fixes the security issues known today. This is the final release on wordpress.org: the wordpress.org copy is no longer maintained, so future security fixes, bug fixes and new features are only available in the free version from the plugin author\'s website.', 'pta-volunteer-sign-up-sheets' ), PTA_VOLUNTEER_SUS_VERSION_NUM ),
 			'',
 			__( 'To switch (your sheets, sign-ups and settings are kept):', 'pta-volunteer-sign-up-sheets' ),
 			/* translators: %s: download page URL */

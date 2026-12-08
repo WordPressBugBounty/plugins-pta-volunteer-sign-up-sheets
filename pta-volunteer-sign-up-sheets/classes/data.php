@@ -1039,7 +1039,9 @@ class PTA_SUS_Data
             }           
         }
         // If we have a user_id, check to see if their meta fields are empty and update them so they can be pre-filled for future signups
-        if (isset($clean_fields['user_id']) && !empty($clean_fields['user_id'])) {
+        // Only for the current user's own account, or an account the current user may edit (@since 5.5.11)
+        if (isset($clean_fields['user_id']) && !empty($clean_fields['user_id'])
+            && ( get_current_user_id() === absint($clean_fields['user_id']) || current_user_can('edit_user', absint($clean_fields['user_id'])) )) {
             if (!isset($user)) {
                 $user = get_user_by( 'id', $clean_fields['user_id'] );
             }
